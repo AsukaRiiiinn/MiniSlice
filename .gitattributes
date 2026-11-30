@@ -1,0 +1,58 @@
+# 统一换行符，避免 Windows/Mac 互相污染
+* text=auto
+
+# =====================================================
+# 代码：必须能 diff
+# =====================================================
+*.cs       text diff=csharp
+*.shader   text
+*.hlsl     text
+*.cginc    text
+*.compute  text
+
+# =====================================================
+# Unity 文本序列化资源（Force Text 之后都是文本，勿走 LFS）
+# =====================================================
+*.unity              text
+*.prefab             text
+*.asset              text
+*.mat                text
+*.anim               text
+*.controller         text
+*.overrideController text
+*.physicMaterial     text
+*.mask               text
+*.meta               text
+
+# =====================================================
+# 大二进制：走 Git LFS（需先执行 git lfs install）
+# =====================================================
+*.psd    filter=lfs diff=lfs merge=lfs -text
+*.tga    filter=lfs diff=lfs merge=lfs -text
+*.png    filter=lfs diff=lfs merge=lfs -text
+*.jpg    filter=lfs diff=lfs merge=lfs -text
+*.jpeg   filter=lfs diff=lfs merge=lfs -text
+*.exr    filter=lfs diff=lfs merge=lfs -text
+*.hdr    filter=lfs diff=lfs merge=lfs -text
+*.fbx    filter=lfs diff=lfs merge=lfs -text
+*.obj    filter=lfs diff=lfs merge=lfs -text
+*.blend  filter=lfs diff=lfs merge=lfs -text
+*.wav    filter=lfs diff=lfs merge=lfs -text
+*.mp3    filter=lfs diff=lfs merge=lfs -text
+*.ogg    filter=lfs diff=lfs merge=lfs -text
+*.mp4    filter=lfs diff=lfs merge=lfs -text
+*.dll    filter=lfs diff=lfs merge=lfs -text
+*.so     filter=lfs diff=lfs merge=lfs -text
+*.a      filter=lfs diff=lfs merge=lfs -text
+*.jar    filter=lfs diff=lfs merge=lfs -text
+*.aar    filter=lfs diff=lfs merge=lfs -text
+
+# =====================================================
+# Unity YAML 智能合并（可选）
+# 启用前需先配置 merge driver，否则先保持注释：
+# git config merge.unityyamlmerge.name "Unity SmartMerge"
+# git config merge.unityyamlmerge.driver "\"C:/Program Files/Unity/Hub/Editor/6000.5.7f1/Editor/Data/Tools/UnityYAMLMerge.exe\" merge -p %O %B %A %A"
+# =====================================================
+# *.unity   merge=unityyamlmerge
+# *.prefab  merge=unityyamlmerge
+# *.asset   merge=unityyamlmerge
