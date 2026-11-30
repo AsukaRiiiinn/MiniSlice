@@ -1,0 +1,14 @@
+{
+    "name": "MiniSlice.App",
+    "rootNamespace": "MiniSlice.App",
+    "references": ["MiniSlice.Core", "MiniSlice.Data", "MiniSlice.Gameplay", "MiniSlice.UI"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

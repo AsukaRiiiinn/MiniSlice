@@ -1,0 +1,14 @@
+{
+    "name": "MiniSlice.Editor",
+    "rootNamespace": "MiniSlice.Editor",
+    "references": ["MiniSlice.Core", "MiniSlice.Data", "MiniSlice.Gameplay", "MiniSlice.UI"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

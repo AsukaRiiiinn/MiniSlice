@@ -1,0 +1,14 @@
+{
+    "name": "MiniSlice.Data",
+    "rootNamespace": "MiniSlice.Data",
+    "references": ["MiniSlice.Core"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
