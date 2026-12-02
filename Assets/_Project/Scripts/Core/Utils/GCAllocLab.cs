@@ -19,7 +19,7 @@ namespace MiniSlice.Core
         private void Update()
         {
             if (!runInUpdate) return;
-            RunCase(caseIndex);
+            RunCaseDay3(caseIndex);
         }
 
         [ContextMenu("跑一遍全部")]
@@ -28,6 +28,17 @@ namespace MiniSlice.Core
             for (var i = 0; i < 10; i++) RunCase(i);
         }
 
+
+
+        private void UpdateDebug()
+        {
+            Profiler.BeginSample("UpdateDebug");
+            Debug.Log($"CurrentFrame:{Time.frameCount}");
+            Profiler.EndSample();
+        }
+
+        #region Day2Code
+        
         private void RunCase(int index)
         {
             switch (index)
@@ -43,13 +54,6 @@ namespace MiniSlice.Core
                 case 8: Case09_EnumerationBoxing(); break;
                 case 9: Case10_ParamsObjectArray(); break;
             }
-        }
-
-        private void UpdateDebug()
-        {
-            Profiler.BeginSample("UpdateDebug");
-            Debug.Log($"CurrentFrame:{Time.frameCount}");
-            Profiler.EndSample();
         }
 
         private void Case00_Boxing()
@@ -169,5 +173,145 @@ namespace MiniSlice.Core
             ConsumeParams(_cachedArgs);
             Profiler.EndSample();
         }
+
+        #endregion
+
+        #region Day3Code
+
+        private void RunCaseDay3(int index)
+        {
+            switch (index)
+            {
+                case 1: Day2Case01_NoCaptureLambda(); break;
+                case 2: Day2Case02_OneCaptureLambda(); break;
+                case 3: Day2Case03_OneCaptureTwoLambda(); break;
+                case 4: Day2Case04_ForGetI(); break;
+                case 5: Day2Case05_ForeachGetEch(); break;
+                case 6: Case06_NewAction(); break;
+                case 7: Case07_NewList(); break;
+                case 8: Case09_EnumerationBoxing(); break;
+                case 9: Case09_MethodVsLambda(); break;
+                case 10: Case10_ParamsObjectArray(); break;
+            }
+        }
+        
+        // 0b
+        private void Day2Case01_NoCaptureLambda()
+        {
+            Profiler.BeginSample("Day2Case01_NoCaptureLambda");
+            Action a = () =>
+            {
+                int i = 1;
+            };
+            Profiler.EndSample();
+        }
+        
+        
+        //148b 128 + 20
+        private void Day2Case02_OneCaptureLambda()
+        {
+            int i = 1;
+            Profiler.BeginSample("Day2Case02_OneCaptureLambda");
+            Action a = () =>
+            {
+                i = 10;
+            };
+            Profiler.EndSample();
+        }
+        
+        //276b 128 + 128 + 20
+        private void Day2Case03_OneCaptureTwoLambda()
+        {
+            int i = 1;
+            Profiler.BeginSample("Day2Case03_OneCaptureTwoLambda");
+            Action a = () =>
+            {
+                i = 10;
+            };
+            Action b = () =>
+            {
+                i = 11;
+            };
+            Profiler.EndSample();
+        }
+        
+        private void Day2Case04_ForGetI()
+        {
+            var actions = new List<Action>(4);
+            var output  = new List<int>(4);
+
+            Profiler.BeginSample("Day2Case04_ForGetI");
+            for (var i = 0; i < 3; i++)
+            {
+                actions.Add(() => output.Add(i));   // 捕获的是"同一个 i"
+            }
+            Profiler.EndSample();
+
+            foreach (var a in actions) a();
+            Debug.Log($"[Case04] for 捕获：{string.Join(",", output)}");   // 3,3,3
+        }
+        
+        private void Day2Case05_ForeachGetEch()
+        {
+            var actions = new List<Action>(4);
+            var output  = new List<int>(4);
+            var source  = new[] { 0, 1, 2 };
+
+            Profiler.BeginSample("Case05_ForeachCapture");
+            foreach (var n in source)
+            {
+                actions.Add(() => output.Add(n));   // 每次迭代一个"新的 n"
+            }
+            Profiler.EndSample();
+
+            foreach (var a in actions) a();
+            Debug.Log($"[Case05] foreach 捕获：{string.Join(",", output)}"); // 0,1,2
+        }
+        
+        private void DebugI(int i)
+        {
+            Debug.Log(i);
+        }
+        
+        private void Day2Case09_MethodvsLambda()
+        {
+            Profiler.BeginSample("Day2Case09_Method");
+            Action a = Test9;
+            Profiler.EndSample();
+            Profiler.BeginSample("Day2Case09_Lambda");
+            Action b = ()=>Test9();
+            Profiler.EndSample();
+        }
+
+        private static void Test9()
+        {
+            
+        }
+        
+        private void Test9Instance() { }
+        private static void Test9Static() { }
+
+        private void Case09_MethodVsLambda()
+        {
+            Profiler.BeginSample("09a_MethodGroup_Instance");
+            Action a = Test9Instance;        // 每次 new → 128 B
+            Profiler.EndSample();
+
+            Profiler.BeginSample("09b_Lambda_Instance");
+            Action b = () => Test9Instance(); // 捕获 this → 每次 new → 128 B
+            Profiler.EndSample();
+
+            Profiler.BeginSample("09c_MethodGroup_Static");
+            Action c = Test9Static;          // 每次 new → 128 B
+            Profiler.EndSample();
+
+            Profiler.BeginSample("09d_Lambda_Static");
+            Action d = () => Test9Static();  // 无捕获 → 首帧 128 B，之后 0 B
+            Profiler.EndSample();
+
+            _sink = a; _sink = b; _sink = c; _sink = d;
+        }
+
+        #endregion
     }
 }
