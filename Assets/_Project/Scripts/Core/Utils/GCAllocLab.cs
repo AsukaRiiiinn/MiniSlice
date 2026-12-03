@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using UnityEngine;
 
 namespace MiniSlice.Core
@@ -19,7 +20,7 @@ namespace MiniSlice.Core
         private void Update()
         {
             if (!runInUpdate) return;
-            RunCaseDay3(caseIndex);
+            RunCaseDay4(caseIndex);
         }
 
         [ContextMenu("跑一遍全部")]
@@ -311,6 +312,42 @@ namespace MiniSlice.Core
 
             _sink = a; _sink = b; _sink = c; _sink = d;
         }
+
+        #endregion
+
+        #region Day4Code
+        
+        private void RunCaseDay4(int index)
+        {
+            switch (index)
+            {
+                case 1: Alloc_StringVsBuilder(); break;
+                case 2: Day2Case02_OneCaptureLambda(); break;
+                case 3: Day2Case03_OneCaptureTwoLambda(); break;
+                case 4: Day2Case04_ForGetI(); break;
+                case 5: Day2Case05_ForeachGetEch(); break;
+                case 6: Case06_NewAction(); break;
+                case 7: Case07_NewList(); break;
+                case 8: Case09_EnumerationBoxing(); break;
+                case 9: Case09_MethodVsLambda(); break;
+                case 10: Case10_ParamsObjectArray(); break;
+            }
+        }
+
+        private void Alloc_StringVsBuilder()
+        {
+            Profiler.BeginSample("Alloc/StringConcat1000");
+            var s = string.Empty;
+            for (var i = 0; i < 1000; i++) s += i;
+            _sink = s;
+            Profiler.EndSample();
+
+            Profiler.BeginSample("Alloc/StringBuilder1000");
+            var sb = new StringBuilder(4096);
+            for (var i = 0; i < 1000; i++) sb.Append(i);
+            _sink = sb.ToString();
+            Profiler.EndSample();
+        }        
 
         #endregion
     }
