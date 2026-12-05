@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 namespace MiniSlice.Core
 {
@@ -20,7 +21,8 @@ namespace MiniSlice.Core
         private void Update()
         {
             if (!runInUpdate) return;
-            RunCaseDay4(caseIndex);
+            //RunCaseDay4(caseIndex);
+            Case_UnloadUnusedAssets();
         }
 
         [ContextMenu("跑一遍全部")]
@@ -348,6 +350,21 @@ namespace MiniSlice.Core
             _sink = sb.ToString();
             Profiler.EndSample();
         }        
+
+        #endregion
+
+        #region Day5Code
+
+        private void Case_UnloadUnusedAssets()
+        {
+            Profiler.BeginSample("GC/UnloadUnusedAssets");
+            var op = Resources.UnloadUnusedAssets();   // 扫描整个托管堆
+            Profiler.EndSample();
+
+            Profiler.BeginSample("GC/CollectIncremental");
+            GarbageCollector.CollectIncremental(1_000_000);  // 1ms 预算
+            Profiler.EndSample();
+        }
 
         #endregion
     }
