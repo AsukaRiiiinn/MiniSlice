@@ -165,6 +165,8 @@ namespace MiniSlice.Core.Framework
             foreach (var element in _purgeBuffer) removed += _active.Remove(element) ? 1 : 0;
 
             // 闲置栈不能边遍历边出栈，先弹到缓冲区
+            // 关键：必须先清空，否则上面收集的「已销毁活动对象」会被一起压回池里
+            _purgeBuffer.Clear();
             while (_inactive.Count > 0)
             {
                 var element = _inactive.Pop();
