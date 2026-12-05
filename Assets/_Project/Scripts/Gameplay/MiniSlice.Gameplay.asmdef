@@ -1,7 +1,7 @@
 {
     "name": "MiniSlice.Gameplay",
     "rootNamespace": "MiniSlice.Gameplay",
-    "references": ["MiniSlice.Core", "MiniSlice.Data"],
+    "references": ["MiniSlice.Core", "MiniSlice.Data", "Unity.TextMeshPro"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
