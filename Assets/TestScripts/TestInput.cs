@@ -20,7 +20,7 @@ public class TestInput : MonoBehaviour
             _count = 0.5f;
         }
             
-        CallDamageNumberNullPool();
+        CallDamageNumber();
     }
 
     private void CallDamageNumber()
