@@ -541,6 +541,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1050303641}
   - component: {fileID: 1050303642}
+  - component: {fileID: 1050303643}
   m_Layer: 0
   m_Name: TestInput
   m_TagString: Untagged
@@ -570,11 +571,25 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1050303640}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 166f1ca930e65c64bb651c01c46deada, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MiniSlice.TestScripts::TestInput
+--- !u!114 &1050303643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050303640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc16ca055bb98c24dab96708d35e68e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MiniSlice.TestScripts::MiniSlice.TestScripts.W2.OrderLab
+  _logOnGui: 0
+  _probeCoroutine: 1
 --- !u!1 &1158934264
 GameObject:
   m_ObjectHideFlags: 0
@@ -719,7 +734,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1609393037
 Transform:
   m_ObjectHideFlags: 0
