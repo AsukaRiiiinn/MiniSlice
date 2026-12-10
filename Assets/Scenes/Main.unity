@@ -543,6 +543,7 @@ GameObject:
   - component: {fileID: 1050303642}
   - component: {fileID: 1050303643}
   - component: {fileID: 1050303644}
+  - component: {fileID: 1050303645}
   m_Layer: 0
   m_Name: TestInput
   m_TagString: Untagged
@@ -598,11 +599,26 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1050303640}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 02b68551ae04bb24781296700cf7ccb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MiniSlice.TestScripts::MiniSlice.TestScripts.AsyncLab
+--- !u!114 &1050303645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050303640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e3dc7f73da553d4491f56f8c314a860, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MiniSlice.TestScripts::MiniSlice.TestScripts.LoadingLab
+  _stepCount: 3
+  _stepDelayMs: 100
+  _failAtStep: -1
 --- !u!1 &1158934264
 GameObject:
   m_ObjectHideFlags: 0

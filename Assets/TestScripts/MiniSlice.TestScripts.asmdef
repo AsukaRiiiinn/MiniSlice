@@ -1,20 +1,21 @@
 {
-	"name": "MiniSlice.TestScripts",
-	"rootNamespace": "MiniSlice.TestScripts",
-	"references": [
-		"MiniSlice.Core",
-		"MiniSlice.Data",
-		"MiniSlice.Gameplay",
-		"MiniSlice.UI",
-		"Unity.TextMeshPro"
-	],
-	"includePlatforms": [],
-	"excludePlatforms": [],
-	"allowUnsafeCode": false,
-	"overrideReferences": false,
-	"precompiledReferences": [],
-	"autoReferenced": false,
-	"defineConstraints": [],
-	"versionDefines": [],
-	"noEngineReferences": false
+    "name": "MiniSlice.TestScripts",
+    "rootNamespace": "MiniSlice.TestScripts",
+    "references": [
+        "MiniSlice.Core",
+        "MiniSlice.Data",
+        "MiniSlice.Gameplay",
+        "MiniSlice.UI",
+        "Unity.TextMeshPro",
+        "UniTask"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
 }
