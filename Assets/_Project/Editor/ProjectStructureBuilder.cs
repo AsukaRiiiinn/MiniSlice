@@ -127,8 +127,8 @@ namespace MiniSlice.EditorTools
         [MenuItem("Tools/MiniSlice/① 仅创建目录", priority = 20)]
         public static void CreateFolders()
         {
-            var created = 0;
-            foreach (var folder in Folders)
+            int created = 0;
+            foreach (string folder in Folders)
             {
                 if (Directory.Exists(folder)) continue;
 
@@ -136,7 +136,7 @@ namespace MiniSlice.EditorTools
                 created++;
 
                 // 空目录 git 不收录，放一个 .gitkeep 占位（Unity 会忽略点开头的文件）
-                var keep = folder + "/" + KeepFileName;
+                string keep = folder + "/" + KeepFileName;
                 if (!File.Exists(keep)) File.WriteAllText(keep, string.Empty);
             }
 
@@ -147,10 +147,10 @@ namespace MiniSlice.EditorTools
         [MenuItem("Tools/MiniSlice/② 仅创建程序集定义", priority = 21)]
         public static void CreateAssemblies()
         {
-            var created = 0;
-            foreach (var info in Assemblies)
+            int created = 0;
+            foreach (AsmDefInfo info in Assemblies)
             {
-                var path = info.FullPath;
+                string path = info.FullPath;
                 if (File.Exists(path))
                 {
                     Debug.Log($"[MiniSlice] 已存在，跳过：{path}");
@@ -174,8 +174,8 @@ namespace MiniSlice.EditorTools
                     $"将删除 Assets 下所有 {KeepFileName} 文件，确定吗？", "删除", "取消"))
                 return;
 
-            var files = Directory.GetFiles("Assets", KeepFileName, SearchOption.AllDirectories);
-            foreach (var file in files) File.Delete(file);
+            string[] files = Directory.GetFiles("Assets", KeepFileName, SearchOption.AllDirectories);
+            foreach (string file in files) File.Delete(file);
 
             AssetDatabase.Refresh();
             Debug.Log($"[MiniSlice] 清理占位文件 {files.Length} 个。");
@@ -184,10 +184,10 @@ namespace MiniSlice.EditorTools
         // ────────────────────────────── 内部实现 ──────────────────────────────
         private static string BuildJson(AsmDefInfo info)
         {
-            var refs = info.Refs == null || info.Refs.Length == 0
+            string refs = info.Refs == null || info.Refs.Length == 0
                 ? string.Empty
                 : "\"" + string.Join("\", \"", info.Refs) + "\"";
-            var platforms = info.EditorOnly ? "[\"Editor\"]" : "[]";
+            string platforms = info.EditorOnly ? "[\"Editor\"]" : "[]";
 
             return
                 "{\n" +

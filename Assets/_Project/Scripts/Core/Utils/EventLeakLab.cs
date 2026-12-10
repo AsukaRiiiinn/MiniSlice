@@ -32,7 +32,7 @@ namespace MiniSlice.Core.Utils
         {
             Debug.Log("---- [泄漏版] 订阅静态事件，然后丢弃引用 ----");
 
-            var weak = CreateAndDropListener(unsubscribe: false);
+            WeakReference weak = CreateAndDropListener(unsubscribe: false);
 
             FullGc();
             Debug.Log($"     监听者还活着？ {weak.IsAlive}   （期望 True，说明被事件「拉住」了）");
@@ -49,7 +49,7 @@ namespace MiniSlice.Core.Utils
         {
             Debug.Log("---- [修复版] 订阅 → 注销 → 丢弃引用 ----");
 
-            var weak = CreateAndDropListener(unsubscribe: true);
+            WeakReference weak = CreateAndDropListener(unsubscribe: true);
 
             FullGc();
             Debug.Log($"     监听者还活着？ {weak.IsAlive}   （期望 False，说明正常回收）");
@@ -68,8 +68,8 @@ namespace MiniSlice.Core.Utils
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static WeakReference CreateAndDropListener(bool unsubscribe)
         {
-            var listener = new Listener();            // 强引用
-            var weak = new WeakReference(listener);   // 弱引用：不阻止回收，只用来观察
+            Listener listener = new Listener();            // 强引用
+            WeakReference weak = new WeakReference(listener);   // 弱引用：不阻止回收，只用来观察
 
             OnTick += listener.Handle;                // 订阅（事件源持有 listener）
             if (unsubscribe)

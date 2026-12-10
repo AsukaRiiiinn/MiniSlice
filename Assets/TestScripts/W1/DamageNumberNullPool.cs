@@ -46,7 +46,7 @@
         private void OnDestroy()
         {
             // 退出播放时清掉残留，避免编辑器里留下满场景的数字
-            for (var i = 0; i < _live.Count; i++)
+            for (int i = 0; i < _live.Count; i++)
             {
                 if (_live[i].Text != null) Destroy(_live[i].Text.gameObject);
             }
@@ -63,12 +63,12 @@
             }
 
             // ① 每次都是真正的实例化：这是 A 组最主要的开销来源
-            var text = Instantiate(_prefab, _root);
+            TMP_Text text = Instantiate(_prefab, _root);
 
             text.SetText("{0}", (float)damage);
             text.alpha = 1f;
 
-            var origin = worldPosition;
+            Vector3 origin = worldPosition;
             if (_spreadRadius > 0f)
             {
                 origin.x += Random.Range(-_spreadRadius, _spreadRadius);
@@ -89,16 +89,16 @@
         {
             if (_live.Count == 0) return;
 
-            var now = Time.time;
-            var cameraRotation = _faceCamera && _camera != null
+            float now = Time.time;
+            Quaternion cameraRotation = _faceCamera && _camera != null
                 ? _camera.transform.rotation
                 : Quaternion.identity;
 
             // 倒序遍历：RemoveAt 不会打乱未访问的元素
-            for (var i = _live.Count - 1; i >= 0; i--)
+            for (int i = _live.Count - 1; i >= 0; i--)
             {
-                var entry = _live[i];
-                var life = (now - entry.Birth) / _lifetime;
+                Entry entry = _live[i];
+                float life = (now - entry.Birth) / _lifetime;
 
                 if (life >= 1f)
                 {
@@ -108,7 +108,7 @@
                     continue;
                 }
 
-                var text = entry.Text;
+                TMP_Text text = entry.Text;
                 if (text == null)
                 {
                     // 对象被场景卸载之类的操作销毁了，直接扔掉记录
@@ -116,10 +116,10 @@
                     continue;
                 }
 
-                var tf = text.transform;
+                Transform tf = text.transform;
 
-                var ease = 1f - (1f - life) * (1f - life);
-                var position = entry.Origin;
+                float ease = 1f - (1f - life) * (1f - life);
+                Vector3 position = entry.Origin;
                 position.y += _riseDistance * ease;
                 tf.position = position;
 

@@ -87,11 +87,11 @@ namespace MiniSlice.Gameplay.Combat
             // 满了就回收最早的，保证永远不扩容（扩容 = 运行时分配）
             if (_count >= _capacity) RecycleAt(0);
 
-            var text = _pool.Get();
+            TMP_Text text = _pool.Get();
             text.SetText("{0}", (float)damage);   // 零分配：不要用 text.text = "..." 
             text.alpha = 1f;
 
-            var origin = worldPosition;
+            Vector3 origin = worldPosition;
             if (_spreadRadius > 0f)
             {
                 origin.x += Random.Range(-_spreadRadius, _spreadRadius);
@@ -110,27 +110,27 @@ namespace MiniSlice.Gameplay.Combat
         {
             if (_count == 0) return;
 
-            var now = Time.time;
-            var cameraRotation = _faceCamera && _camera != null
+            float now = Time.time;
+            Quaternion cameraRotation = _faceCamera && _camera != null
                 ? _camera.transform.rotation
                 : Quaternion.identity;
 
-            var i = 0;
+            int i = 0;
             while (i < _count)
             {
-                var life = (now - _birth[i]) / _lifetime;
+                float life = (now - _birth[i]) / _lifetime;
                 if (life >= 1f)
                 {
                     RecycleAt(i);   // 注意：不要 i++，swap 后当前位置已经是新元素
                     continue;
                 }
 
-                var text = _slots[i];
-                var tf = text.transform;
+                TMP_Text text = _slots[i];
+                Transform tf = text.transform;
 
                 // 缓出上升
-                var ease = 1f - (1f - life) * (1f - life);
-                var position = _origins[i];
+                float ease = 1f - (1f - life) * (1f - life);
+                Vector3 position = _origins[i];
                 position.y += _riseDistance * ease;
                 tf.position = position;
 
@@ -146,10 +146,10 @@ namespace MiniSlice.Gameplay.Combat
         /// <summary>回收第 index 个槽位（swap-remove，O(1)）。</summary>
         private void RecycleAt(int index)
         {
-            var text = _slots[index];
+            TMP_Text text = _slots[index];
             if (text != null) _pool.Release(text);
 
-            var last = _count - 1;
+            int last = _count - 1;
             _slots[index] = _slots[last];
             _origins[index] = _origins[last];
             _birth[index] = _birth[last];
@@ -160,7 +160,7 @@ namespace MiniSlice.Gameplay.Combat
 
         private TMP_Text CreateInstance()
         {
-            var instance = Instantiate(_prefab, _root);
+            TMP_Text instance = Instantiate(_prefab, _root);
             instance.gameObject.SetActive(false);
             return instance;
         }

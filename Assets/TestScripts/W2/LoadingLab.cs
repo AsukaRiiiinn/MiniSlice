@@ -51,17 +51,17 @@ namespace MiniSlice.TestScripts
 
         private async UniTask Execute(bool useCoroutine, int cancelAfterMs)
         {
-            var label = useCoroutine ? "协程" : "UniTask";
+            string label = useCoroutine ? "协程" : "UniTask";
             _progressLog.Clear();
 
-            var cts = new CancellationTokenSource();
+            CancellationTokenSource cts = new CancellationTokenSource();
             if (cancelAfterMs > 0) cts.CancelAfter(cancelAfterMs);
 
-            var loadedSteps = 0;
+            int loadedSteps = 0;
 
             try
             {
-                var ok = useCoroutine
+                bool ok = useCoroutine
                     ? await LoadByCoroutineAsync(cts.Token, step => loadedSteps = step)
                     : await LoadByUniTaskAsync(cts.Token, step => loadedSteps = step);
 
@@ -88,14 +88,14 @@ namespace MiniSlice.TestScripts
         /// <summary>协程没有返回值，用 TaskCompletionSource 把它包装成可 await 的 Task。</summary>
         private Task<bool> LoadByCoroutineAsync(CancellationToken ct, System.Action<int> onStepDone)
         {
-            var tcs = new TaskCompletionSource<bool>();
+            TaskCompletionSource<bool> tcs = new TaskCompletionSource<bool>();
             StartCoroutine(LoadRoutine(tcs, ct, onStepDone));
             return tcs.Task;
         }
 
         private IEnumerator LoadRoutine(TaskCompletionSource<bool> tcs, CancellationToken ct, System.Action<int> onStepDone)
         {
-            for (var step = 0; step < _stepCount; step++)
+            for (int step = 0; step < _stepCount; step++)
             {
                 // ① 协程版的取消：必须自己检查，没有“自动传播”这回事
                 if (ct.IsCancellationRequested)
@@ -124,7 +124,7 @@ namespace MiniSlice.TestScripts
 
         private async UniTask<bool> LoadByUniTaskAsync(CancellationToken ct, System.Action<int> onStepDone)
         {
-            for (var step = 0; step < _stepCount; step++)
+            for (int step = 0; step < _stepCount; step++)
             {
                 // ① UniTask 版的取消：把 token 传下去，取消时自动抛 OperationCanceledException
                 await UniTask.Delay(_stepDelayMs, cancellationToken: ct);
@@ -148,8 +148,8 @@ namespace MiniSlice.TestScripts
 
         private string FormatProgress()
         {
-            var sb = new System.Text.StringBuilder();
-            for (var i = 0; i < _progressLog.Count; i++)
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            for (int i = 0; i < _progressLog.Count; i++)
             {
                 if (i > 0) sb.Append(", ");
                 sb.Append((_progressLog[i] * 100f).ToString("0"));
