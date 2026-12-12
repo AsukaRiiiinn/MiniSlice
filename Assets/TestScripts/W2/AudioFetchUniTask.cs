@@ -27,7 +27,7 @@ namespace MiniSlice.TestScripts.W2
         [ContextMenu("播放（UniTask）")]
         public void Play()
         {
-            PlayAsync();   // UniTaskVoid：天然 fire-and-forget，异常自己接
+            PlayAsync().Forget();   // UniTaskVoid：用 Forget 显式忽略，避免 CS4014
         }
 
         [ContextMenu("取消")]
