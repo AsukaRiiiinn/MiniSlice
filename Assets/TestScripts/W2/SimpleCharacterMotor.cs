@@ -1,3 +1,4 @@
+using MiniSlice.Data;
 using UnityEngine;
 
 namespace MiniSlice.TestScripts.W2
@@ -20,6 +21,10 @@ namespace MiniSlice.TestScripts.W2
         [Tooltip("留空则用 Camera.main")]
         [SerializeField] private Transform _cameraTransform;
 
+        [Header("配置（ScriptableObject）")]
+        [Tooltip("可选：填了就用它覆盖下面的数值")]
+        [SerializeField] private CharacterConfigSO _config;
+
         [Header("移动")]
         [SerializeField] private float _walkSpeed = 3f;
         [SerializeField] private float _sprintSpeed = 6f;
@@ -37,6 +42,8 @@ namespace MiniSlice.TestScripts.W2
         private void Awake()
         {
             _controller = GetComponent<CharacterController>();
+
+            if (_config != null) ApplyConfig(_config);
 
             if (_input == null) _input = FindAnyObjectByType<InputReader>();
             if (_cameraTransform == null && Camera.main != null) _cameraTransform = Camera.main.transform;
@@ -83,6 +90,20 @@ namespace MiniSlice.TestScripts.W2
 
             _verticalVelocity += _gravity * Time.deltaTime;
             _controller.Move(Vector3.up * (_verticalVelocity * Time.deltaTime));
+        }
+
+        /// <summary>用 ScriptableObject 覆盖移动参数（W3-D6 的 SO 参数表）。</summary>
+        public void ApplyConfig(CharacterConfigSO config)
+        {
+            if (config == null) return;
+
+            _walkSpeed = config.walkSpeed;
+            _sprintSpeed = config.sprintSpeed;
+            _turnSpeed = config.turnSpeed;
+            _gravity = config.gravity;
+            _groundedStick = config.groundedStick;
+
+            Debug.Log($"[Motor] 应用配置 {config.name}：走 {_walkSpeed} / 跑 {_sprintSpeed} / 转 {_turnSpeed}", this);
         }
     }
 }
