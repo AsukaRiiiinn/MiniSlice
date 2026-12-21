@@ -32,6 +32,7 @@ namespace MiniSlice.TestScripts.W3
         private readonly List<GameObject> _instances = new List<GameObject>();
         private AssetBundle _sharedBundle;
         private AssetBundle _prefabBundle;
+        private AssetBundle _manifestBundle;
 
         private string OutputPath => Path.GetFullPath(Path.Combine(Application.dataPath, "..", _outputDir));
 
@@ -57,6 +58,7 @@ namespace MiniSlice.TestScripts.W3
 
             if (_sharedBundle != null) { _sharedBundle.Unload(true); _sharedBundle = null; }
             if (_prefabBundle != null) { _prefabBundle.Unload(true); _prefabBundle = null; }
+            if (_manifestBundle != null) { _manifestBundle.Unload(true); _manifestBundle = null; }
         }
 
         private void Run(bool loadShared, bool unloadShared, float x)
@@ -89,7 +91,7 @@ namespace MiniSlice.TestScripts.W3
                 return;
             }
 
-            string[] deps = _prefabBundle.GetAllDependencies();
+            string[] deps = GetDependencies(dir);
             Debug.Log($"[Pitfall] {PrefabBundleName} 的依赖：{(deps.Length == 0 ? "（无）" : string.Join(", ", deps))}", this);
 
             if (!loadShared && deps.Length > 0)
@@ -116,6 +118,38 @@ namespace MiniSlice.TestScripts.W3
                 Debug.Log("[Pitfall] 已 Unload(true) shared —— 材质资源被销毁，实例应该变紫；" +
                           "此时实例本身还活着（这就是坑）", this);
             }
+        }
+
+        // ───────────────────── 依赖查询（走 AssetBundleManifest） ─────────────────────
+
+        private string[] GetDependencies(string dir)
+        {
+            // 依赖信息在「平台名」那个 manifest 包里，不在 AssetBundle 实例上
+            string manifestPath = Path.Combine(dir, GetPlatformName());
+            if (!File.Exists(manifestPath))
+            {
+                Debug.LogWarning($"[Pitfall] 找不到 manifest：{manifestPath}（先重新打包）", this);
+                return new string[0];
+            }
+
+            _manifestBundle = AssetBundle.LoadFromFile(manifestPath);
+            if (_manifestBundle == null) return new string[0];
+
+            AssetBundleManifest manifest = _manifestBundle.LoadAsset<AssetBundleManifest>("AssetBundleManifest");
+            if (manifest == null) return new string[0];
+
+            return manifest.GetAllDependencies(PrefabBundleName);
+        }
+
+        private static string GetPlatformName()
+        {
+#if UNITY_EDITOR
+            return UnityEditor.EditorUserBuildSettings.activeBuildTarget.ToString();
+#else
+            if (Application.platform == RuntimePlatform.Android) return "Android";
+            if (Application.platform == RuntimePlatform.IPhonePlayer) return "iOS";
+            return "StandaloneWindows64";
+#endif
         }
 
         // ───────────────────── 编辑器：生成资源 + 打包 ─────────────────────
