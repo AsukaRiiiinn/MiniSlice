@@ -666,7 +666,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e751c91392a693940a45a34c20747955, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MiniSlice.TestScripts::MiniSlice.TestScripts.W2.SimpleThirdPersonCamera
+  m_EditorClassIdentifier: MiniSlice.Gameplay::MiniSlice.TestScripts.W2.SimpleThirdPersonCamera
   _target: {fileID: 1752744697}
   _input: {fileID: 1752744698}
   _pivotOffset: {x: 0, y: 1, z: 0}
@@ -970,7 +970,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2108e2c2dbffbde40b9309436d31d6ea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MiniSlice.TestScripts::MiniSlice.TestScripts.W2.InputReader
+  m_EditorClassIdentifier: MiniSlice.Gameplay::MiniSlice.TestScripts.W2.InputReader
   _lockCursor: 1
 --- !u!114 &1752744699
 MonoBehaviour:
@@ -983,7 +983,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 344f4adcdff63524f87eb7b00c8e9f31, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MiniSlice.TestScripts::MiniSlice.TestScripts.W2.SimpleCharacterMotor
+  m_EditorClassIdentifier: MiniSlice.Gameplay::MiniSlice.TestScripts.W2.SimpleCharacterMotor
   _input: {fileID: 0}
   _cameraTransform: {fileID: 989851173}
   _walkSpeed: 3
