@@ -31,10 +31,14 @@ namespace MiniSlice.TestScripts.W2
         /// <summary>跳跃按下（一次性事件，不是状态）</summary>
         public event Action Jumped;
 
+        /// <summary>锁定切换（Tab / 手柄右摇杆按下），一次性事件</summary>
+        public event Action LockOnPressed;
+
         private InputAction _moveAction;
         private InputAction _lookAction;
         private InputAction _jumpAction;
         private InputAction _sprintAction;
+        private InputAction _lockOnAction;
 
         private void Awake()
         {
@@ -63,10 +67,17 @@ namespace MiniSlice.TestScripts.W2
             _sprintAction.AddBinding("<Keyboard>/leftShift");
             _sprintAction.AddBinding("<Gamepad>/leftStickPress");
 
+            // ── LockOn：Tab / 手柄右摇杆按下 ──
+            _lockOnAction = new InputAction("LockOn", InputActionType.Button);
+            _lockOnAction.AddBinding("<Keyboard>/tab");
+            _lockOnAction.AddBinding("<Gamepad>/rightStickPress");
+            _lockOnAction.performed += OnLockOnPerformed;
+
             _moveAction.Enable();
             _lookAction.Enable();
             _jumpAction.Enable();
             _sprintAction.Enable();
+            _lockOnAction.Enable();
 
             if (_lockCursor)
             {
@@ -88,12 +99,18 @@ namespace MiniSlice.TestScripts.W2
             Jumped?.Invoke();
         }
 
+        private void OnLockOnPerformed(InputAction.CallbackContext context)
+        {
+            LockOnPressed?.Invoke();
+        }
+
         private void OnDisable()
         {
             _moveAction?.Disable();
             _lookAction?.Disable();
             _jumpAction?.Disable();
             _sprintAction?.Disable();
+            _lockOnAction?.Disable();
 
             if (_lockCursor) Cursor.lockState = CursorLockMode.None;
         }
@@ -102,11 +119,13 @@ namespace MiniSlice.TestScripts.W2
         {
             // 事件订阅必须解绑，否则泄漏（W1 学的）
             if (_jumpAction != null) _jumpAction.performed -= OnJumpPerformed;
+            if (_lockOnAction != null) _lockOnAction.performed -= OnLockOnPerformed;
 
             _moveAction?.Dispose();
             _lookAction?.Dispose();
             _jumpAction?.Dispose();
             _sprintAction?.Dispose();
+            _lockOnAction?.Dispose();
         }
     }
 }

@@ -1,3 +1,4 @@
+using MiniSlice.TestScripts.W4;
 using UnityEngine;
 
 namespace MiniSlice.TestScripts.W2
@@ -12,7 +13,7 @@ namespace MiniSlice.TestScripts.W2
     ///   4. 碰撞回退：SphereCast 挡墙 → 立刻拉近；离开 → 平滑恢复
     ///   5. 写在 LateUpdate：避免用角色上一帧的位置算相机
     ///
-    /// 明确不做：锁定目标（M1 再做）。
+    /// M1 增加：锁定目标（_lockOn 有目标时，Yaw/Pitch 自动朝向目标，鼠标不再改视角）。
     /// </summary>
     public sealed class SimpleThirdPersonCamera : MonoBehaviour
     {
@@ -39,11 +40,19 @@ namespace MiniSlice.TestScripts.W2
         [SerializeField] private float _collisionRadius = 0.25f;
         [SerializeField] private float _minDistance = 0.6f;
 
+        [Header("锁定（M1）")]
+        [Tooltip("留空则永远不锁定")]
+        [SerializeField] private LockOnTargetFinder _lockOn;
+        [Tooltip("锁定转向的平滑时间")]
+        [SerializeField] private float _lockSmoothTime = 0.1f;
+
         private float _yaw;
         private float _pitch = 15f;
         private float _currentDistance;
         private float _distanceVelocity;
         private Vector3 _positionVelocity;
+        private float _yawVelocity;
+        private float _pitchVelocity;
 
         private void Awake()
         {
@@ -57,7 +66,11 @@ namespace MiniSlice.TestScripts.W2
         {
             if (_target == null) return;
 
-            ReadLookInput();
+            if (_lockOn != null && _lockOn.CurrentTarget != null)
+                AimAtLockTarget();
+            else
+                ReadLookInput();
+
             UpdateDistance();
             ApplyTransform();
         }
@@ -75,6 +88,29 @@ namespace MiniSlice.TestScripts.W2
         private Vector3 Pivot => _target.position + _pivotOffset;
 
         private Quaternion OrbitRotation => Quaternion.Euler(_pitch, _yaw, 0f);
+
+        /// <summary>锁定：把 Yaw/Pitch 朝「看向目标」的方向平滑过去。</summary>
+        private void AimAtLockTarget()
+        {
+            Vector3 pivot = Pivot;
+            Vector3 targetPoint = _lockOn.CurrentTarget.position + Vector3.up * _lockOn.LookHeight;
+            Vector3 toTarget = targetPoint - pivot;
+
+            float horizontal = new Vector2(toTarget.x, toTarget.z).magnitude;
+            if (horizontal < 0.0001f)
+            {
+                _pitch = Mathf.Clamp(_pitch, _minPitch, _maxPitch);
+                return;
+            }
+
+            // 相机 forward = (sin(yaw)cos(pitch), -sin(pitch), cos(yaw)cos(pitch))
+            float desiredYaw = Mathf.Atan2(toTarget.x, toTarget.z) * Mathf.Rad2Deg;
+            float desiredPitch = Mathf.Atan2(-toTarget.y, horizontal) * Mathf.Rad2Deg;
+            desiredPitch = Mathf.Clamp(desiredPitch, _minPitch, _maxPitch);
+
+            _yaw = Mathf.SmoothDampAngle(_yaw, desiredYaw, ref _yawVelocity, _lockSmoothTime);
+            _pitch = Mathf.SmoothDampAngle(_pitch, desiredPitch, ref _pitchVelocity, _lockSmoothTime);
+        }
 
         private void UpdateDistance()
         {
