@@ -72,12 +72,17 @@ namespace MiniSlice.TestScripts.W2
             _lockOnAction.AddBinding("<Keyboard>/tab");
             _lockOnAction.AddBinding("<Gamepad>/rightStickPress");
             _lockOnAction.performed += OnLockOnPerformed;
+        }
 
-            _moveAction.Enable();
-            _lookAction.Enable();
-            _jumpAction.Enable();
-            _sprintAction.Enable();
-            _lockOnAction.Enable();
+        private void OnEnable()
+        {
+            // 生命周期：InputAction 的启停跟随组件启停。
+            // 首次启用时 Awake 已经跑过；禁用后再启用时必须重新 Enable，否则输入不会恢复。
+            _moveAction?.Enable();
+            _lookAction?.Enable();
+            _jumpAction?.Enable();
+            _sprintAction?.Enable();
+            _lockOnAction?.Enable();
 
             if (_lockCursor)
             {
@@ -111,6 +116,11 @@ namespace MiniSlice.TestScripts.W2
             _jumpAction?.Disable();
             _sprintAction?.Disable();
             _lockOnAction?.Disable();
+
+            // 清掉最后一次读取的输入，避免重新启用时第一帧误用旧值
+            Move = Vector2.zero;
+            Look = Vector2.zero;
+            Sprint = false;
 
             if (_lockCursor) Cursor.lockState = CursorLockMode.None;
         }
